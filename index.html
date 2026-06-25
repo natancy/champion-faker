@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>世界杯冠军模拟器</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark">WC</div>
+          <div>
+            <h1>世界杯冠军模拟器</h1>
+            <p>Fantasy XI · 2026 Tournament Lab</p>
+          </div>
+        </div>
+
+        <div class="top-metrics" aria-live="polite">
+          <div>
+            <span>阵容</span>
+            <strong id="metricSelected">0/11</strong>
+          </div>
+          <div>
+            <span>预算</span>
+            <strong id="metricBudget">900</strong>
+          </div>
+          <div>
+            <span>战力</span>
+            <strong id="metricRating">--</strong>
+          </div>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <section class="panel pool-panel" aria-labelledby="poolTitle">
+          <div class="panel-title">
+            <div>
+              <h2 id="poolTitle">球员市场</h2>
+              <p id="poolCount">精选名单</p>
+            </div>
+            <button class="icon-button" id="shuffleSquad" type="button" title="随机组队" aria-label="随机组队">⟳</button>
+          </div>
+
+          <div class="filters">
+            <label class="field">
+              <span>搜索</span>
+              <input id="searchInput" type="search" placeholder="球员 / 国家" autocomplete="off" />
+            </label>
+            <label class="field">
+              <span>位置</span>
+              <select id="positionFilter">
+                <option value="ALL">全部</option>
+                <option value="GK">门将</option>
+                <option value="DEF">后卫</option>
+                <option value="MID">中场</option>
+                <option value="FWD">前锋</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>国家</span>
+              <select id="countryFilter">
+                <option value="ALL">全部</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="player-grid" id="playerPool"></div>
+        </section>
+
+        <section class="panel squad-panel" aria-labelledby="squadTitle">
+          <div class="panel-title">
+            <div>
+              <h2 id="squadTitle">梦之队</h2>
+              <p id="squadShape">4-3-3</p>
+            </div>
+            <div class="quick-actions">
+              <button id="autoFill" type="button">自动补齐</button>
+              <button id="clearSquad" type="button">清空</button>
+            </div>
+          </div>
+
+          <div class="pitch" id="pitch" aria-label="首发阵容"></div>
+
+          <div class="squad-strip" id="squadStrip"></div>
+        </section>
+
+        <section class="panel control-panel" aria-labelledby="tacticsTitle">
+          <div class="panel-title">
+            <div>
+              <h2 id="tacticsTitle">战术室</h2>
+              <p id="statusLine">等待开赛</p>
+            </div>
+          </div>
+
+          <div class="control-block">
+            <span class="control-label">阵型</span>
+            <div class="segmented" id="formationControls"></div>
+          </div>
+
+          <div class="control-block">
+            <span class="control-label">打法</span>
+            <div class="segmented two-col" id="styleControls"></div>
+          </div>
+
+          <div class="range-grid">
+            <label class="range-field">
+              <span>压迫</span>
+              <input id="pressingInput" type="range" min="35" max="90" value="64" />
+              <strong id="pressingValue">64</strong>
+            </label>
+            <label class="range-field">
+              <span>节奏</span>
+              <input id="tempoInput" type="range" min="35" max="90" value="68" />
+              <strong id="tempoValue">68</strong>
+            </label>
+          </div>
+
+          <label class="field full">
+            <span>入替小组</span>
+            <select id="groupSelect">
+              <option value="AUTO">自动抽签</option>
+            </select>
+          </label>
+
+          <button class="simulate-button" id="simulateButton" type="button">
+            <span>▶</span>
+            模拟世界杯
+          </button>
+
+          <div class="result-card" id="resultCard">
+            <span class="result-kicker">最近结果</span>
+            <strong>还没有比赛结果</strong>
+            <p>组好 11 人阵容后开赛。</p>
+          </div>
+
+          <div class="rating-panel" id="ratingPanel"></div>
+        </section>
+      </main>
+
+      <section class="tournament" aria-label="赛事结果">
+        <div class="board standings-board">
+          <div class="board-head">
+            <h2>小组赛</h2>
+            <span id="groupMeta">12 组 · 48 队</span>
+          </div>
+          <div class="standings-grid" id="standingsGrid"></div>
+        </div>
+
+        <div class="board bracket-board">
+          <div class="board-head">
+            <h2>淘汰赛</h2>
+            <span id="championMeta">冠军待定</span>
+          </div>
+          <div class="bracket" id="bracket"></div>
+        </div>
+      </section>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
