@@ -7,23 +7,10 @@
 Playable demo:
 
 - GitLab Pages: https://rc-ai-learning.pages.git.ringcentral.com/sandy-wu-champion-faker/
-- GitHub Pages: https://natancy.github.io/champion-faker/
 
 ## 运行
 
 直接在浏览器打开 `index.html`。
-
-## GitHub Pages
-
-项目已支持 GitHub Pages。推送到 `main` 分支后，仓库的 Pages 工作流会自动发布静态站点。
-
-首次使用时，在 GitHub 仓库中进入 `Settings` → `Pages`，将 `Build and deployment` 的 `Source` 设置为 `GitHub Actions`。
-
-访问地址通常是：
-
-```text
-https://natancy.github.io/champion-faker/
-```
 
 ## GitLab Pages
 

@@ -5,7 +5,7 @@
 - 完成一个可直接打开的世界杯模拟小游戏。
 - 实现球员筛选、选人、预算、阵型、战术和战力计算。
 - 实现 2026 世界杯格式的小组赛和淘汰赛模拟。
-- 补充 GitHub Pages 和 GitLab Pages 部署能力。
+- 补充 GitLab Pages 部署能力。
 - 补齐 AI Challenge monitor 需要的 `README.md`、`SPEC.md`、`ARCHITECTURE.md`、`RETROSPECTIVE.md`。
 
 ## 做得好的地方
@@ -28,4 +28,3 @@
 - 增加球队化学反应和同国家/同俱乐部加成。
 - 接入真实赛程或正式球员名单数据源。
 - 增加可视化比赛过程，例如关键事件时间线和球员评分。
-

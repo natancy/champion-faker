@@ -7,7 +7,6 @@
 - `index.html`：页面结构和主要交互区域。
 - `styles.css`：响应式布局、球场、球员卡、积分榜和淘汰赛样式。
 - `app.js`：球员数据、阵容状态、战术计算、世界杯模拟和 DOM 渲染。
-- `.github/workflows/pages.yml`：GitHub Pages 发布。
 - `.gitlab-ci.yml`：GitLab Pages 发布。
 
 没有构建步骤、包管理器或服务端运行时。浏览器直接打开 `index.html` 即可运行。
@@ -46,7 +45,6 @@
 
 ## 部署架构
 
-GitHub Pages 和 GitLab Pages 都发布同一组静态文件。GitLab Pages job 会把根目录静态资源复制到 `public/` 并作为 Pages artifact 发布。
+GitLab Pages 发布静态文件。GitLab Pages job 会把根目录静态资源复制到 `public/` 并作为 Pages artifact 发布。
 
 监控系统可以通过 README 中的 Demo 链接访问部署后的 HTML 页面，并通过仓库文件树检测源码和文档完整性。
-
